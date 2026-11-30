@@ -1,7 +1,7 @@
 <div id="tt_warm_paper_settings" class="tt-wp-settings">
     <div class="inline-drawer">
         <div class="inline-drawer-toggle inline-drawer-header">
-            <b>📖 暖纸墨韵 · 轻小说阅读美化</b>
+            <b>📖 暖纸墨韵 · 日夜轻小说阅读美化</b>
             <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
         </div>
         <div class="inline-drawer-content tt-wp-panel">
@@ -9,7 +9,7 @@
             <div class="tt-wp-row tt-wp-row-switch">
                 <div class="tt-wp-label-group">
                     <span class="tt-wp-title">启用「暖纸墨韵」主题</span>
-                    <span class="tt-wp-desc">关闭后立即恢复 TT 酒馆原始外观，无需重启</span>
+                    <span class="tt-wp-desc" id="tt_wp_status_text">当前：日间 · 宣纸暖白</span>
                 </div>
                 <label class="tt-wp-switch">
                     <input type="checkbox" id="tt_wp_enabled" />
@@ -19,10 +19,42 @@
 
             <div class="tt-wp-divider"></div>
 
-            <!-- 纸色方案 -->
+            <!-- 日夜模式切换 -->
             <div class="tt-wp-block">
-                <div class="tt-wp-title">纸张色调</div>
-                <div class="tt-wp-segmented" id="tt_wp_palette_group">
+                <div class="tt-wp-title">日夜模式</div>
+                <div class="tt-wp-segmented tt-wp-seg-2" id="tt_wp_mode_group">
+                    <button type="button" class="tt-wp-seg-btn" data-value="day">☀️ 日间暖纸</button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="night">🌙 夜间书斋</button>
+                </div>
+            </div>
+
+            <!-- 自动日夜切换策略 -->
+            <div class="tt-wp-block">
+                <div class="tt-wp-title">自动日夜切换</div>
+                <div class="tt-wp-segmented" id="tt_wp_auto_mode_group">
+                    <button type="button" class="tt-wp-seg-btn" data-value="off">手动切换</button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="system">跟随系统</button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="schedule">按时段</button>
+                </div>
+            </div>
+
+            <!-- 夜间时段设置（仅在按时段模式下显示） -->
+            <div class="tt-wp-schedule-row" id="tt_wp_schedule_box">
+                <div class="tt-wp-schedule-item">
+                    <label for="tt_wp_night_start">进入夜间</label>
+                    <select id="tt_wp_night_start" class="text_pole tt-wp-select"></select>
+                </div>
+                <span class="tt-wp-schedule-sep">→</span>
+                <div class="tt-wp-schedule-item">
+                    <label for="tt_wp_night_end">恢复日间</label>
+                    <select id="tt_wp_night_end" class="text_pole tt-wp-select"></select>
+                </div>
+            </div>
+
+            <!-- 日间纸张色调 -->
+            <div class="tt-wp-block">
+                <div class="tt-wp-title">日间纸色</div>
+                <div class="tt-wp-segmented" id="tt_wp_day_palette_group">
                     <button type="button" class="tt-wp-seg-btn" data-value="xuan">
                         <span class="tt-wp-swatch tt-wp-swatch-xuan"></span>宣纸暖白
                     </button>
@@ -34,6 +66,36 @@
                     </button>
                 </div>
             </div>
+
+            <!-- 夜间护眼色板 -->
+            <div class="tt-wp-block">
+                <div class="tt-wp-title">夜间色板</div>
+                <div class="tt-wp-segmented" id="tt_wp_night_palette_group">
+                    <button type="button" class="tt-wp-seg-btn" data-value="charcoal">
+                        <span class="tt-wp-swatch tt-wp-swatch-charcoal"></span>墨夜松烟
+                    </button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="pine">
+                        <span class="tt-wp-swatch tt-wp-swatch-pine"></span>青灯夜读
+                    </button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="oled">
+                        <span class="tt-wp-swatch tt-wp-swatch-oled"></span>OLED 墨影
+                    </button>
+                </div>
+            </div>
+
+            <!-- 角落一键日夜浮钮开关 -->
+            <div class="tt-wp-row tt-wp-row-switch">
+                <div class="tt-wp-label-group">
+                    <span class="tt-wp-title">角落日夜快捷浮钮</span>
+                    <span class="tt-wp-desc">短按秒切日/夜模式，按住可上下拖动避让</span>
+                </div>
+                <label class="tt-wp-switch">
+                    <input type="checkbox" id="tt_wp_show_float" />
+                    <span class="tt-wp-slider"></span>
+                </label>
+            </div>
+
+            <div class="tt-wp-divider"></div>
 
             <!-- 背景融合模式 -->
             <div class="tt-wp-block">
@@ -127,7 +189,7 @@
             <div class="tt-wp-row tt-wp-row-switch">
                 <div class="tt-wp-label-group">
                     <span class="tt-wp-title">高亮中文双引号对话</span>
-                    <span class="tt-wp-desc">用温润朱砂/松烟墨色区分人物台词</span>
+                    <span class="tt-wp-desc">日间朱砂/松烟，夜间暖琥珀/玉青区分台词</span>
                 </div>
                 <label class="tt-wp-switch">
                     <input type="checkbox" id="tt_wp_highlight_quotes" />

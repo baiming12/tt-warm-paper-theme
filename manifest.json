@@ -1,12 +1,12 @@
 {
-    "display_name": "暖纸墨韵 · 轻小说阅读美化 (Warm Paper Theme)",
+    "display_name": "暖纸墨韵 · 日夜轻小说阅读美化 (Warm Paper Theme)",
     "loading_order": 50,
     "requires": [],
     "optional": [],
     "js": "index.js",
     "css": "style.css",
     "author": "baiming12",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "homePage": "https://github.com/baiming12/tt-warm-paper-theme",
     "auto_update": true
 }

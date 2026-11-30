@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="tt-warm-paper-enabled" data-wp-palette="xuan" data-wp-bg-mode="veil" data-wp-layout="book" data-wp-font="serif" data-wp-indent="off" data-wp-grain="on" data-wp-compact-top="on" data-wp-quote-tint="on">
+<html lang="zh-CN" class="tt-warm-paper-enabled" data-wp-mode="day" data-wp-palette="xuan" data-wp-bg-mode="veil" data-wp-layout="book" data-wp-font="serif" data-wp-indent="off" data-wp-grain="on" data-wp-compact-top="on" data-wp-quote-tint="on">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -134,12 +134,12 @@
             outline: none;
         }
         .controls-card {
-            background: rgba(252, 249, 242, 0.96);
-            color: #2b2520;
-            border: 1px solid rgba(114, 92, 68, 0.2);
+            background: rgba(var(--wp-surface-rgb, 252, 249, 242), 0.96);
+            color: var(--wp-ink, #2b2520);
+            border: 1px solid var(--wp-border-strong, rgba(114, 92, 68, 0.2));
             border-radius: 18px;
             padding: 16px 18px;
-            box-shadow: 0 10px 28px rgba(56, 38, 22, 0.1);
+            box-shadow: var(--wp-shadow-lg, 0 10px 28px rgba(56, 38, 22, 0.1));
         }
         .controls-card h2 {
             margin: 0 0 4px 0;
@@ -148,7 +148,7 @@
         .controls-card .sub {
             margin: 0 0 12px 0;
             font-size: 12.5px;
-            color: #6c5f53;
+            color: var(--wp-ink-muted, #6c5f53);
         }
         .inline-drawer-header {
             display: none;
@@ -307,16 +307,19 @@
             if (!host || host.children.length > 0) return;
 
             var state = {
-                enabled: true, palette: 'xuan', bgMode: 'veil', layout: 'book',
-                font: 'serif', fontSize: 16, lineHeight: 1.85, paraGap: 0.85,
-                indent: false, grain: true, compactTop: true, highlightQuotes: true
+                enabled: true, mode: 'day', dayPalette: 'xuan', nightPalette: 'charcoal',
+                bgMode: 'veil', layout: 'book', font: 'serif', fontSize: 16,
+                lineHeight: 1.85, paraGap: 0.85, indent: false, grain: true,
+                compactTop: true, highlightQuotes: true
             };
 
             host.innerHTML = [
                 '<div id="tt_warm_paper_settings" class="tt-wp-settings"><div class="tt-wp-panel">',
                 '<div class="tt-wp-row"><div class="tt-wp-label-group"><span class="tt-wp-title">启用「暖纸墨韵」主题</span></div><label class="tt-wp-switch"><input type="checkbox" id="tt_wp_enabled" checked /><span class="tt-wp-slider"></span></label></div>',
                 '<div class="tt-wp-divider"></div>',
-                '<div class="tt-wp-block"><div class="tt-wp-title">纸张色调</div><div class="tt-wp-segmented" id="tt_wp_palette_group"><button type="button" class="tt-wp-seg-btn is-active" data-value="xuan"><span class="tt-wp-swatch tt-wp-swatch-xuan"></span>宣纸暖白</button><button type="button" class="tt-wp-seg-btn" data-value="celadon"><span class="tt-wp-swatch tt-wp-swatch-celadon"></span>青瓷月白</button><button type="button" class="tt-wp-seg-btn" data-value="aged"><span class="tt-wp-swatch tt-wp-swatch-aged"></span>旧书羊皮</button></div></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-title">日夜模式</div><div class="tt-wp-segmented tt-wp-seg-2" id="tt_wp_mode_group"><button type="button" class="tt-wp-seg-btn is-active" data-value="day">☀️ 日间暖纸</button><button type="button" class="tt-wp-seg-btn" data-value="night">🌙 夜间书斋</button></div></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-title">日间纸色</div><div class="tt-wp-segmented" id="tt_wp_day_palette_group"><button type="button" class="tt-wp-seg-btn is-active" data-value="xuan"><span class="tt-wp-swatch tt-wp-swatch-xuan"></span>宣纸暖白</button><button type="button" class="tt-wp-seg-btn" data-value="celadon"><span class="tt-wp-swatch tt-wp-swatch-celadon"></span>青瓷月白</button><button type="button" class="tt-wp-seg-btn" data-value="aged"><span class="tt-wp-swatch tt-wp-swatch-aged"></span>旧书羊皮</button></div></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-title">夜间色板</div><div class="tt-wp-segmented" id="tt_wp_night_palette_group"><button type="button" class="tt-wp-seg-btn is-active" data-value="charcoal"><span class="tt-wp-swatch tt-wp-swatch-charcoal"></span>墨夜松烟</button><button type="button" class="tt-wp-seg-btn" data-value="pine"><span class="tt-wp-swatch tt-wp-swatch-pine"></span>青灯夜读</button><button type="button" class="tt-wp-seg-btn" data-value="oled"><span class="tt-wp-swatch tt-wp-swatch-oled"></span>OLED 墨影</button></div></div>',
                 '<div class="tt-wp-block"><div class="tt-wp-title">背景图融合</div><div class="tt-wp-segmented" id="tt_wp_bg_mode_group"><button type="button" class="tt-wp-seg-btn" data-value="paper">纯纸纯净</button><button type="button" class="tt-wp-seg-btn is-active" data-value="veil">轻透纸纱</button><button type="button" class="tt-wp-seg-btn" data-value="glass">毛玻璃纸卡</button></div></div>',
                 '<div class="tt-wp-grid-2"><div class="tt-wp-block"><label class="tt-wp-title">阅读布局</label><select id="tt_wp_layout" class="text_pole tt-wp-select"><option value="book">轻小说宽幅（头像置顶）</option><option value="card">经典卡片（侧边头像）</option></select></div><div class="tt-wp-block"><label class="tt-wp-title">正文字体</label><select id="tt_wp_font" class="text_pole tt-wp-select"><option value="serif">书卷衬线（宋体/明朝）</option><option value="sans">温润无衬线（黑体）</option></select></div></div>',
                 '<div class="tt-wp-block"><div class="tt-wp-range-header"><span class="tt-wp-title">正文字号</span><span class="tt-wp-badge" id="tt_wp_font_size_val">16px</span></div><input type="range" id="tt_wp_font_size" min="13" max="21" step="0.5" value="16" /></div>',
@@ -333,7 +336,8 @@
             function apply() {
                 var r = document.documentElement;
                 r.classList.toggle('tt-warm-paper-enabled', state.enabled);
-                r.dataset.wpPalette = state.palette;
+                r.dataset.wpMode = state.mode;
+                r.dataset.wpPalette = state.mode === 'night' ? state.nightPalette : state.dayPalette;
                 r.dataset.wpBgMode = state.bgMode;
                 r.dataset.wpLayout = state.layout;
                 r.dataset.wpFont = state.font;
@@ -347,6 +351,9 @@
                 document.getElementById('tt_wp_font_size_val').textContent = state.fontSize + 'px';
                 document.getElementById('tt_wp_line_height_val').textContent = Number(state.lineHeight).toFixed(2);
                 document.getElementById('tt_wp_para_gap_val').textContent = Number(state.paraGap).toFixed(2) + 'em';
+                document.querySelectorAll('#tt_wp_mode_group .tt-wp-seg-btn').forEach(function (b) {
+                    b.classList.toggle('is-active', b.dataset.value === state.mode);
+                });
             }
 
             [['tt_wp_enabled', 'enabled'], ['tt_wp_indent', 'indent'], ['tt_wp_grain', 'grain'], ['tt_wp_compact_top', 'compactTop'], ['tt_wp_highlight_quotes', 'highlightQuotes']].forEach(function (pair) {
@@ -358,11 +365,12 @@
             [['tt_wp_font_size', 'fontSize'], ['tt_wp_line_height', 'lineHeight'], ['tt_wp_para_gap', 'paraGap']].forEach(function (pair) {
                 document.getElementById(pair[0]).addEventListener('input', function (e) { state[pair[1]] = Number(e.target.value); apply(); });
             });
-            [['tt_wp_palette_group', 'palette'], ['tt_wp_bg_mode_group', 'bgMode']].forEach(function (pair) {
-                var grp = document.getElementById(pair[0]);
+            [['tt_wp_mode_group', 'mode', null], ['tt_wp_day_palette_group', 'dayPalette', 'day'], ['tt_wp_night_palette_group', 'nightPalette', 'night'], ['tt_wp_bg_mode_group', 'bgMode', null]].forEach(function (item) {
+                var grp = document.getElementById(item[0]);
                 grp.querySelectorAll('.tt-wp-seg-btn').forEach(function (btn) {
                     btn.addEventListener('click', function () {
-                        state[pair[1]] = btn.dataset.value;
+                        state[item[1]] = btn.dataset.value;
+                        if (item[2]) state.mode = item[2];
                         grp.querySelectorAll('.tt-wp-seg-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
                         apply();
                     });
