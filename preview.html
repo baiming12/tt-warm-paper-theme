@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="tt-warm-paper-enabled" data-wp-palette="xuan" data-wp-bg-mode="veil" data-wp-layout="book" data-wp-font="serif" data-wp-indent="off" data-wp-grain="on" data-wp-compact-top="on" data-wp-quote-tint="on">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>暖纸墨韵 · TT酒馆移动端美化实时预览</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 18px 12px 36px;
+            background: #e5ded2;
+        }
+        .preview-stage {
+            width: 100%;
+            max-width: 980px;
+            display: grid;
+            grid-template-columns: minmax(0, 400px) minmax(280px, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+        @media (max-width: 760px) {
+            body { padding: 0; }
+            .preview-stage {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .phone-shell {
+                border-radius: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+            }
+            .controls-card {
+                margin: 12px;
+            }
+        }
+        .phone-shell {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 760px;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 8px solid #2b2520;
+            box-shadow: 0 20px 48px rgba(43, 37, 32, 0.22);
+            display: flex;
+            flex-direction: column;
+            background: var(--wp-bg, #1c1e24);
+        }
+        /* 模拟角色背景图 */
+        #bg1 {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 75% 22%, rgba(212, 162, 118, 0.55), transparent 46%),
+                radial-gradient(circle at 18% 78%, rgba(125, 160, 142, 0.45), transparent 52%),
+                linear-gradient(155deg, #c9b59c 0%, #8c7b6b 50%, #5b6962 100%);
+            z-index: 0;
+            transition: opacity 0.25s ease, filter 0.25s ease;
+        }
+        #top-settings-holder, #sheld {
+            position: relative;
+            z-index: 1;
+        }
+        #top-settings-holder {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 6px 8px;
+        }
+        #top-settings-holder .drawer-icon {
+            font-size: 16px;
+            padding: 5px 9px;
+            cursor: pointer;
+            user-select: none;
+        }
+        #sheld {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        #chat {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+        .mes {
+            display: flex;
+            gap: 10px;
+        }
+        .mes .ch_name {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mes .mes_buttons {
+            display: inline-flex;
+            align-items: center;
+            font-size: 12px;
+        }
+        .mes .avatar-ph {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: #fffdf8;
+        }
+        #qr--bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+        }
+        #nonQRFormItems {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+        }
+        #send_textarea {
+            flex: 1;
+            resize: none;
+            min-height: 36px;
+            max-height: 96px;
+            outline: none;
+        }
+        .controls-card {
+            background: rgba(252, 249, 242, 0.96);
+            color: #2b2520;
+            border: 1px solid rgba(114, 92, 68, 0.2);
+            border-radius: 18px;
+            padding: 16px 18px;
+            box-shadow: 0 10px 28px rgba(56, 38, 22, 0.1);
+        }
+        .controls-card h2 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+        }
+        .controls-card .sub {
+            margin: 0 0 12px 0;
+            font-size: 12.5px;
+            color: #6c5f53;
+        }
+        .inline-drawer-header {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-stage">
+        <!-- 左侧：模拟 TauriTavern 移动端界面 -->
+        <div class="phone-shell">
+            <div id="bg1"></div>
+            <div id="top-settings-holder">
+                <span class="drawer-icon" title="预设">⚙️</span>
+                <span class="drawer-icon" title="API">🔌</span>
+                <span class="drawer-icon openIcon" title="主题与阅读">📖</span>
+                <span class="drawer-icon" title="世界书">🗺️</span>
+                <span class="drawer-icon" title="扩展">🧩</span>
+                <span class="drawer-icon" title="角色卡">👤</span>
+            </div>
+
+            <div id="sheld">
+                <div id="chat">
+                    <!-- AI 消息 1：带思考过程 + 对话引号 + 斜体 + 场景分割线 -->
+                    <div class="mes" is_user="false">
+                        <div class="mesAvatarWrapper">
+                            <div class="avatar">
+                                <div class="avatar-ph" style="background: linear-gradient(135deg,#9e5537,#c48863);">林</div>
+                            </div>
+                            <div class="mesIDDisplay">#12</div>
+                            <div class="tokenCounterDisplay">418 tok</div>
+                        </div>
+                        <div class="mes_block">
+                            <div class="ch_name">
+                                <div>
+                                    <span class="name_text">林晚照</span>
+                                    <span class="timestamp">17:42</span>
+                                </div>
+                                <div class="mes_buttons">
+                                    <span class="mes_button">✎</span>
+                                    <span class="mes_button">⋯</span>
+                                </div>
+                            </div>
+
+                            <details class="mes_reasoning_details" open>
+                                <summary class="mes_reasoning_header">思考过程 · 1.8s</summary>
+                                <div class="mes_reasoning">
+                                    窗外刚落过阵雨，茶室光线偏暖，她此刻更在意对方是否真的打算远行，语气应当克制而留有余地。
+                                </div>
+                            </details>
+
+                            <div class="mes_text">
+                                <p>檐下的雨声渐渐疏了，只余几滴水珠沿着青瓦滚落，在石阶上敲出清脆的回响。<em>她低头拨了拨炭炉里将熄未熄的松烟，指尖微微一顿，却没有立刻抬头看你。</em></p>
+                                <p><q>“如果明天一早天晴了，你当真要沿着北山那条旧驿道走？”</q></p>
+                                <p>茶盏边升起一缕极细的白雾，将窗棂透进来的暮色揉得松软。她把一只温热的粗陶杯推到案几中央，声线轻得像怕惊动了檐上的雀鸟：<q>“倒不是留你——只是那段山路积水未退，带着这本手抄的舆图，总比空手稳妥些。”</q></p>
+                                <hr />
+                                <blockquote>旧驿道东行三里，见双柏石亭处折向溪南，可避开塌方泥坡。</blockquote>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 用户消息 -->
+                    <div class="mes" is_user="true">
+                        <div class="mesAvatarWrapper">
+                            <div class="avatar">
+                                <div class="avatar-ph" style="background: linear-gradient(135deg,#4f6d5e,#7b9a8a);">我</div>
+                            </div>
+                            <div class="mesIDDisplay">#13</div>
+                        </div>
+                        <div class="mes_block">
+                            <div class="ch_name">
+                                <div>
+                                    <span class="name_text">旅人</span>
+                                    <span class="timestamp">17:44</span>
+                                </div>
+                                <div class="mes_buttons">
+                                    <span class="mes_button">✎</span>
+                                </div>
+                            </div>
+                            <div class="mes_text">
+                                <p><em>我伸手接过那本还带着微温的线装舆图，指腹摩挲过泛黄的书脊，轻笑了一声。</em><q>“看来你早就猜到我会挑这条路。这杯茶喝完，我再听你把南溪后的近道讲完。”</q></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI 消息 2：包含状态表/行内代码兼容性展示 -->
+                    <div class="mes" is_user="false">
+                        <div class="mesAvatarWrapper">
+                            <div class="avatar">
+                                <div class="avatar-ph" style="background: linear-gradient(135deg,#9e5537,#c48863);">林</div>
+                            </div>
+                            <div class="mesIDDisplay">#14</div>
+                        </div>
+                        <div class="mes_block">
+                            <div class="ch_name">
+                                <div>
+                                    <span class="name_text">林晚照</span>
+                                    <span class="timestamp">17:45</span>
+                                </div>
+                                <div class="mes_buttons">
+                                    <span class="mes_button">✎</span>
+                                    <span class="mes_button">⋯</span>
+                                </div>
+                            </div>
+                            <div class="mes_text">
+                                <p>闻言，她终于抬起眼帘，眉梢轻轻舒展开来。<q>“算你识货。”</q>她指了指书页右下角用朱笔圈出的标记，道：<q>“过桥后先往<code>松风渡</code>落脚，天黑前千万别进林子。”</q></p>
+                                <table>
+                                    <thead>
+                                        <tr><th>当前地点</th><th>天气</th><th>随身物品</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>旧茶寮 · 窗畔</td><td>雨歇初霁</td><td>手抄舆图 ×1</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部输入区 -->
+                <div id="form_sheld">
+                    <div id="qr--bar">
+                        <button type="button" class="qr--button">继续剧情</button>
+                        <button type="button" class="qr--button">查看舆图</button>
+                        <button type="button" class="qr--button">细致描写环境</button>
+                    </div>
+                    <div id="send_form">
+                        <div id="nonQRFormItems">
+                            <div id="leftSendForm">
+                                <span id="options_button" class="interactable">☰</span>
+                                <span id="extensionsMenuButton" class="interactable">✦</span>
+                            </div>
+                            <textarea id="send_textarea" rows="1" placeholder="输入你的行动或对话…"></textarea>
+                            <div id="rightSendForm">
+                                <span id="send_but" class="interactable">➤</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：实时加载扩展设置面板 -->
+        <div class="controls-card">
+            <h2>📖 暖纸墨韵 · 实时交互调参</h2>
+            <p class="sub">左侧直接加载了真实 <code>style.css</code> 与 <code>index.js</code>，点击下方选项可实时预览装进 TT 酒馆后的效果。</p>
+            <div id="extensions_settings2"></div>
+        </div>
+    </div>
+
+    <script type="module" src="./index.js"></script>
+    <script>
+        // 若通过双击 file:// 直接打开导致 ES Module 受浏览器 CORS 限制，自动启用内置本地预览交互
+        window.addEventListener('load', function () {
+            if (window.TTWarmPaperTheme) return;
+            var host = document.getElementById('extensions_settings2');
+            if (!host || host.children.length > 0) return;
+
+            var state = {
+                enabled: true, palette: 'xuan', bgMode: 'veil', layout: 'book',
+                font: 'serif', fontSize: 16, lineHeight: 1.85, paraGap: 0.85,
+                indent: false, grain: true, compactTop: true, highlightQuotes: true
+            };
+
+            host.innerHTML = [
+                '<div id="tt_warm_paper_settings" class="tt-wp-settings"><div class="tt-wp-panel">',
+                '<div class="tt-wp-row"><div class="tt-wp-label-group"><span class="tt-wp-title">启用「暖纸墨韵」主题</span></div><label class="tt-wp-switch"><input type="checkbox" id="tt_wp_enabled" checked /><span class="tt-wp-slider"></span></label></div>',
+                '<div class="tt-wp-divider"></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-title">纸张色调</div><div class="tt-wp-segmented" id="tt_wp_palette_group"><button type="button" class="tt-wp-seg-btn is-active" data-value="xuan"><span class="tt-wp-swatch tt-wp-swatch-xuan"></span>宣纸暖白</button><button type="button" class="tt-wp-seg-btn" data-value="celadon"><span class="tt-wp-swatch tt-wp-swatch-celadon"></span>青瓷月白</button><button type="button" class="tt-wp-seg-btn" data-value="aged"><span class="tt-wp-swatch tt-wp-swatch-aged"></span>旧书羊皮</button></div></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-title">背景图融合</div><div class="tt-wp-segmented" id="tt_wp_bg_mode_group"><button type="button" class="tt-wp-seg-btn" data-value="paper">纯纸纯净</button><button type="button" class="tt-wp-seg-btn is-active" data-value="veil">轻透纸纱</button><button type="button" class="tt-wp-seg-btn" data-value="glass">毛玻璃纸卡</button></div></div>',
+                '<div class="tt-wp-grid-2"><div class="tt-wp-block"><label class="tt-wp-title">阅读布局</label><select id="tt_wp_layout" class="text_pole tt-wp-select"><option value="book">轻小说宽幅（头像置顶）</option><option value="card">经典卡片（侧边头像）</option></select></div><div class="tt-wp-block"><label class="tt-wp-title">正文字体</label><select id="tt_wp_font" class="text_pole tt-wp-select"><option value="serif">书卷衬线（宋体/明朝）</option><option value="sans">温润无衬线（黑体）</option></select></div></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-range-header"><span class="tt-wp-title">正文字号</span><span class="tt-wp-badge" id="tt_wp_font_size_val">16px</span></div><input type="range" id="tt_wp_font_size" min="13" max="21" step="0.5" value="16" /></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-range-header"><span class="tt-wp-title">正文行距</span><span class="tt-wp-badge" id="tt_wp_line_height_val">1.85</span></div><input type="range" id="tt_wp_line_height" min="1.5" max="2.2" step="0.05" value="1.85" /></div>',
+                '<div class="tt-wp-block"><div class="tt-wp-range-header"><span class="tt-wp-title">段落间距</span><span class="tt-wp-badge" id="tt_wp_para_gap_val">0.85em</span></div><input type="range" id="tt_wp_para_gap" min="0.4" max="1.4" step="0.05" value="0.85" /></div>',
+                '<div class="tt-wp-divider"></div>',
+                '<div class="tt-wp-row"><span class="tt-wp-title">轻小说段落首行缩进</span><label class="tt-wp-switch"><input type="checkbox" id="tt_wp_indent" /><span class="tt-wp-slider"></span></label></div>',
+                '<div class="tt-wp-row"><span class="tt-wp-title">细腻纸张纤维纹理</span><label class="tt-wp-switch"><input type="checkbox" id="tt_wp_grain" checked /><span class="tt-wp-slider"></span></label></div>',
+                '<div class="tt-wp-row"><span class="tt-wp-title">移动端精简顶栏</span><label class="tt-wp-switch"><input type="checkbox" id="tt_wp_compact_top" checked /><span class="tt-wp-slider"></span></label></div>',
+                '<div class="tt-wp-row"><span class="tt-wp-title">高亮中文双引号对话</span><label class="tt-wp-switch"><input type="checkbox" id="tt_wp_highlight_quotes" checked /><span class="tt-wp-slider"></span></label></div>',
+                '</div></div>'
+            ].join('');
+
+            function apply() {
+                var r = document.documentElement;
+                r.classList.toggle('tt-warm-paper-enabled', state.enabled);
+                r.dataset.wpPalette = state.palette;
+                r.dataset.wpBgMode = state.bgMode;
+                r.dataset.wpLayout = state.layout;
+                r.dataset.wpFont = state.font;
+                r.dataset.wpIndent = state.indent ? 'on' : 'off';
+                r.dataset.wpGrain = state.grain ? 'on' : 'off';
+                r.dataset.wpCompactTop = state.compactTop ? 'on' : 'off';
+                r.dataset.wpQuoteTint = state.highlightQuotes ? 'on' : 'off';
+                r.style.setProperty('--wp-font-size', state.fontSize + 'px');
+                r.style.setProperty('--wp-line-height', String(state.lineHeight));
+                r.style.setProperty('--wp-para-gap', state.paraGap + 'em');
+                document.getElementById('tt_wp_font_size_val').textContent = state.fontSize + 'px';
+                document.getElementById('tt_wp_line_height_val').textContent = Number(state.lineHeight).toFixed(2);
+                document.getElementById('tt_wp_para_gap_val').textContent = Number(state.paraGap).toFixed(2) + 'em';
+            }
+
+            [['tt_wp_enabled', 'enabled'], ['tt_wp_indent', 'indent'], ['tt_wp_grain', 'grain'], ['tt_wp_compact_top', 'compactTop'], ['tt_wp_highlight_quotes', 'highlightQuotes']].forEach(function (pair) {
+                document.getElementById(pair[0]).addEventListener('change', function (e) { state[pair[1]] = e.target.checked; apply(); });
+            });
+            [['tt_wp_layout', 'layout'], ['tt_wp_font', 'font']].forEach(function (pair) {
+                document.getElementById(pair[0]).addEventListener('change', function (e) { state[pair[1]] = e.target.value; apply(); });
+            });
+            [['tt_wp_font_size', 'fontSize'], ['tt_wp_line_height', 'lineHeight'], ['tt_wp_para_gap', 'paraGap']].forEach(function (pair) {
+                document.getElementById(pair[0]).addEventListener('input', function (e) { state[pair[1]] = Number(e.target.value); apply(); });
+            });
+            [['tt_wp_palette_group', 'palette'], ['tt_wp_bg_mode_group', 'bgMode']].forEach(function (pair) {
+                var grp = document.getElementById(pair[0]);
+                grp.querySelectorAll('.tt-wp-seg-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        state[pair[1]] = btn.dataset.value;
+                        grp.querySelectorAll('.tt-wp-seg-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+                        apply();
+                    });
+                });
+            });
+            apply();
+        });
+    </script>
+</body>
+</html>

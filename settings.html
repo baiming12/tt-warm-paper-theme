@@ -1,0 +1,146 @@
+<div id="tt_warm_paper_settings" class="tt-wp-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>📖 暖纸墨韵 · 轻小说阅读美化</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content tt-wp-panel">
+            <!-- 总开关 -->
+            <div class="tt-wp-row tt-wp-row-switch">
+                <div class="tt-wp-label-group">
+                    <span class="tt-wp-title">启用「暖纸墨韵」主题</span>
+                    <span class="tt-wp-desc">关闭后立即恢复 TT 酒馆原始外观，无需重启</span>
+                </div>
+                <label class="tt-wp-switch">
+                    <input type="checkbox" id="tt_wp_enabled" />
+                    <span class="tt-wp-slider"></span>
+                </label>
+            </div>
+
+            <div class="tt-wp-divider"></div>
+
+            <!-- 纸色方案 -->
+            <div class="tt-wp-block">
+                <div class="tt-wp-title">纸张色调</div>
+                <div class="tt-wp-segmented" id="tt_wp_palette_group">
+                    <button type="button" class="tt-wp-seg-btn" data-value="xuan">
+                        <span class="tt-wp-swatch tt-wp-swatch-xuan"></span>宣纸暖白
+                    </button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="celadon">
+                        <span class="tt-wp-swatch tt-wp-swatch-celadon"></span>青瓷月白
+                    </button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="aged">
+                        <span class="tt-wp-swatch tt-wp-swatch-aged"></span>旧书羊皮
+                    </button>
+                </div>
+            </div>
+
+            <!-- 背景融合模式 -->
+            <div class="tt-wp-block">
+                <div class="tt-wp-title">背景图融合</div>
+                <div class="tt-wp-segmented" id="tt_wp_bg_mode_group">
+                    <button type="button" class="tt-wp-seg-btn" data-value="paper">纯纸纯净</button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="veil">轻透纸纱</button>
+                    <button type="button" class="tt-wp-seg-btn" data-value="glass">毛玻璃纸卡</button>
+                </div>
+            </div>
+
+            <!-- 阅读布局与字体 -->
+            <div class="tt-wp-grid-2">
+                <div class="tt-wp-block">
+                    <label class="tt-wp-title" for="tt_wp_layout">阅读布局</label>
+                    <select id="tt_wp_layout" class="text_pole tt-wp-select">
+                        <option value="book">轻小说宽幅（头像置顶）</option>
+                        <option value="card">经典卡片（侧边头像）</option>
+                    </select>
+                </div>
+                <div class="tt-wp-block">
+                    <label class="tt-wp-title" for="tt_wp_font">正文字体</label>
+                    <select id="tt_wp_font" class="text_pole tt-wp-select">
+                        <option value="serif">书卷衬线（宋体/明朝）</option>
+                        <option value="sans">温润无衬线（黑体）</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 排版参数滑块 -->
+            <div class="tt-wp-block">
+                <div class="tt-wp-range-header">
+                    <span class="tt-wp-title">正文字号</span>
+                    <span class="tt-wp-badge" id="tt_wp_font_size_val">16px</span>
+                </div>
+                <input type="range" id="tt_wp_font_size" min="13" max="21" step="0.5" value="16" />
+            </div>
+
+            <div class="tt-wp-block">
+                <div class="tt-wp-range-header">
+                    <span class="tt-wp-title">正文行距</span>
+                    <span class="tt-wp-badge" id="tt_wp_line_height_val">1.85</span>
+                </div>
+                <input type="range" id="tt_wp_line_height" min="1.5" max="2.2" step="0.05" value="1.85" />
+            </div>
+
+            <div class="tt-wp-block">
+                <div class="tt-wp-range-header">
+                    <span class="tt-wp-title">段落间距</span>
+                    <span class="tt-wp-badge" id="tt_wp_para_gap_val">0.85em</span>
+                </div>
+                <input type="range" id="tt_wp_para_gap" min="0.4" max="1.4" step="0.05" value="0.85" />
+            </div>
+
+            <div class="tt-wp-divider"></div>
+
+            <!-- 细节开关 -->
+            <div class="tt-wp-row tt-wp-row-switch">
+                <div class="tt-wp-label-group">
+                    <span class="tt-wp-title">轻小说段落首行缩进</span>
+                    <span class="tt-wp-desc">正文段落自动空两格，贴近实体小说排版</span>
+                </div>
+                <label class="tt-wp-switch">
+                    <input type="checkbox" id="tt_wp_indent" />
+                    <span class="tt-wp-slider"></span>
+                </label>
+            </div>
+
+            <div class="tt-wp-row tt-wp-row-switch">
+                <div class="tt-wp-label-group">
+                    <span class="tt-wp-title">细腻纸张纤维纹理</span>
+                    <span class="tt-wp-desc">纯本地 SVG 噪点叠加，无网络消耗</span>
+                </div>
+                <label class="tt-wp-switch">
+                    <input type="checkbox" id="tt_wp_grain" />
+                    <span class="tt-wp-slider"></span>
+                </label>
+            </div>
+
+            <div class="tt-wp-row tt-wp-row-switch">
+                <div class="tt-wp-label-group">
+                    <span class="tt-wp-title">移动端精简顶栏</span>
+                    <span class="tt-wp-desc">收紧顶部工具栏高度，留出更大阅读面积</span>
+                </div>
+                <label class="tt-wp-switch">
+                    <input type="checkbox" id="tt_wp_compact_top" />
+                    <span class="tt-wp-slider"></span>
+                </label>
+            </div>
+
+            <div class="tt-wp-row tt-wp-row-switch">
+                <div class="tt-wp-label-group">
+                    <span class="tt-wp-title">高亮中文双引号对话</span>
+                    <span class="tt-wp-desc">用温润朱砂/松烟墨色区分人物台词</span>
+                </div>
+                <label class="tt-wp-switch">
+                    <input type="checkbox" id="tt_wp_highlight_quotes" />
+                    <span class="tt-wp-slider"></span>
+                </label>
+            </div>
+
+            <!-- 底部操作 -->
+            <div class="tt-wp-footer">
+                <button type="button" id="tt_wp_reset_btn" class="menu_button tt-wp-reset-btn">
+                    <i class="fa-solid fa-rotate-left"></i> 恢复默认阅读预设
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
