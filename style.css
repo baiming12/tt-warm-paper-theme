@@ -143,6 +143,45 @@ html.tt-warm-paper-enabled[data-wp-palette="aged"] {
     --wp-shadow-lg: 0 8px 28px rgba(58, 38, 18, 0.15);
 }
 
+/* 日间色板四：樱纸绯墨 (sakura) — 手造淡樱宣纸 + 干枯玫瑰灰粉墨韵 */
+html.tt-warm-paper-enabled[data-wp-palette="sakura"] {
+    --wp-bg: #F8F2F4;
+    --wp-bg-rgb: 248, 242, 244;
+    --wp-surface: #FDF9FA;
+    --wp-surface-rgb: 253, 249, 250;
+    --wp-surface-elevated: #FFFDFE;
+    --wp-user-surface: #F4E7EB;
+    --wp-user-surface-rgb: 244, 231, 235;
+    --wp-code-bg: #F2E6EA;
+    --wp-input-bg: #FFFDFE;
+
+    --wp-ink: #2E2528;
+    --wp-ink-strong: #1E171A;
+    --wp-ink-muted: #756168;
+    --wp-ink-subtle: #9C878F;
+    --wp-em: #84616C;
+    --wp-quote: #A34761;
+    --wp-underline: #B25972;
+
+    --wp-accent: #B05A72;
+    --wp-accent-hover: #8E3E55;
+    --wp-accent-soft: rgba(176, 90, 114, 0.12);
+    --wp-accent-border: rgba(176, 90, 114, 0.32);
+
+    --wp-border: rgba(150, 102, 118, 0.16);
+    --wp-border-strong: rgba(150, 102, 118, 0.28);
+    --wp-shadow: 0 2px 10px rgba(96, 52, 68, 0.06);
+    --wp-shadow-lg: 0 8px 28px rgba(84, 42, 58, 0.13);
+}
+
+/* 樱纸专属顶栏淡樱微染与细粉边线 */
+html.tt-warm-paper-enabled[data-wp-palette="sakura"] #top-bar,
+html.tt-warm-paper-enabled[data-wp-palette="sakura"] #top-settings-holder {
+    background: rgba(247, 235, 239, 0.94) !important;
+    background-color: rgba(247, 235, 239, 0.94) !important;
+    border-bottom-color: rgba(176, 116, 134, 0.3) !important;
+}
+
 /* 夜间色板一：墨夜松烟 (charcoal) — 深夜暖炭纸感，去蓝光最护眼 */
 html.tt-warm-paper-enabled[data-wp-palette="charcoal"] {
     --wp-bg: #181512;
@@ -238,6 +277,39 @@ html.tt-warm-paper-enabled[data-wp-palette="oled"] {
     --wp-border-strong: rgba(224, 212, 196, 0.17);
     --wp-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
     --wp-shadow-lg: 0 10px 32px rgba(0, 0, 0, 0.72);
+
+    color-scheme: dark;
+}
+
+/* 夜间色板四：绯夜樱影 (rosewood) — 深夜暮樱炭纸 + 柔和粉白墨字 */
+html.tt-warm-paper-enabled[data-wp-palette="rosewood"] {
+    --wp-bg: #191416;
+    --wp-bg-rgb: 25, 20, 22;
+    --wp-surface: #221B1E;
+    --wp-surface-rgb: 34, 27, 30;
+    --wp-surface-elevated: #2A2125;
+    --wp-user-surface: #2F2227;
+    --wp-user-surface-rgb: 47, 34, 39;
+    --wp-code-bg: #1C1618;
+    --wp-input-bg: #1E171A;
+
+    --wp-ink: #E8DCE0;
+    --wp-ink-strong: #F5ECEF;
+    --wp-ink-muted: #AE9AA1;
+    --wp-ink-subtle: #86737A;
+    --wp-em: #CCAAB5;
+    --wp-quote: #E89AB0;
+    --wp-underline: #D8889F;
+
+    --wp-accent: #D6869D;
+    --wp-accent-hover: #ECA1B6;
+    --wp-accent-soft: rgba(214, 134, 157, 0.16);
+    --wp-accent-border: rgba(214, 134, 157, 0.36);
+
+    --wp-border: rgba(238, 212, 222, 0.10);
+    --wp-border-strong: rgba(238, 212, 222, 0.19);
+    --wp-shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
+    --wp-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.58);
 
     color-scheme: dark;
 }
@@ -609,6 +681,91 @@ html.tt-warm-paper-enabled[data-wp-layout="card"] .mes .tokenCounterDisplay {
     color: var(--wp-ink-subtle) !important;
 }
 
+/* ========== 布局 C：无框长卷模式（纯书页流，整屏宛如手造实体宣纸小说） ========== */
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat {
+    padding: 4px 0 16px 0 !important;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--wp-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 13px 16px 15px 16px !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes[is_user="true"] {
+    background-color: rgba(var(--wp-user-surface-rgb), 0.42) !important;
+    border-left: 3px solid var(--wp-accent-border) !important;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .mesAvatarWrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0 4px 0 !important;
+    margin: 0 !important;
+    border-bottom: none;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .mesAvatarWrapper > * {
+    flex: 0 0 auto !important;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .mesAvatarWrapper .avatar {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    border: 1px solid var(--wp-border-strong) !important;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .mesAvatarWrapper .avatar img {
+    width: 28px !important;
+    height: 28px !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
+    border-radius: 50% !important;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .mesIDDisplay,
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .mes_timer,
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .tokenCounterDisplay {
+    font-size: 10.5px !important;
+    color: var(--wp-ink-subtle) !important;
+    opacity: 0.8;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+html.tt-warm-paper-enabled[data-wp-layout="novel"] #chat .mes .mes_block {
+    width: 100% !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
 /* 角色名与消息操作按钮栏 */
 html.tt-warm-paper-enabled .mes .ch_name {
     margin-bottom: 6px !important;
@@ -786,28 +943,39 @@ html.tt-warm-paper-enabled .mes_text th {
     font-weight: 600;
 }
 
-/* AI 思考过程折叠块（CoT / DeepSeek / Claude Reasoning）：书页眉批/手记风格 */
+/* AI 思考过程折叠块（CoT / DeepSeek / Claude Reasoning）：兼容网页版 ST 箭头定位，不覆盖 header padding */
 html.tt-warm-paper-enabled .mes_reasoning_details {
-    background: rgba(var(--wp-bg-rgb), 0.68) !important;
+    background: rgba(var(--wp-bg-rgb), 0.62) !important;
     border: 1px dashed var(--wp-border-strong) !important;
     border-radius: 10px !important;
     margin: 4px 0 10px 0 !important;
-    padding: 4px 10px !important;
+    padding: 6px 10px !important;
 }
 
 html.tt-warm-paper-enabled .mes_reasoning_header,
 html.tt-warm-paper-enabled .mes_reasoning_summary {
-    color: var(--wp-ink-muted) !important;
-    font-size: 0.84em !important;
+    color: var(--wp-ink-muted);
     font-family: var(--wp-font-sans);
-    padding: 4px 2px !important;
+    font-size: 0.85em;
+    line-height: 1.45;
+}
+
+/* 若网页版 ST 使用内置右侧小箭头，保证与文字之间有足够间距绝不重叠 */
+html.tt-warm-paper-enabled .mes_reasoning_header .mes_reasoning_header_title {
+    padding-right: 18px;
+}
+
+html.tt-warm-paper-enabled .mes_reasoning_header .mes_reasoning_arrow {
+    color: var(--wp-ink-muted);
+    margin-left: 4px;
+    flex-shrink: 0;
 }
 
 html.tt-warm-paper-enabled .mes_reasoning {
     color: var(--wp-ink-muted) !important;
     border-left: 2px solid var(--wp-accent-border) !important;
     padding: 4px 0 4px 10px !important;
-    margin: 4px 0 6px 2px !important;
+    margin: 6px 0 4px 2px !important;
     font-size: 0.88em !important;
     line-height: 1.65 !important;
 }
@@ -935,25 +1103,48 @@ html.tt-warm-paper-enabled #mes_stop {
     opacity: 1 !important;
 }
 
-/* Quick Reply 快捷按钮条 */
+/* Quick Reply 快捷按钮条：修复网页版 ST 多分组竖排堆叠，统一水平居中紧凑排成一行 */
 html.tt-warm-paper-enabled #qr--bar {
-    padding: 4px 2px 6px 2px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 4px 6px 4px !important;
     gap: 6px !important;
 }
 
+html.tt-warm-paper-enabled #qr--bar .qr--buttons {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
 html.tt-warm-paper-enabled #qr--bar .qr--button {
+    width: auto !important;
+    flex: 0 0 auto !important;
     background: rgba(var(--wp-user-surface-rgb), 0.92) !important;
     color: var(--wp-ink) !important;
     border: 1px solid var(--wp-border-strong) !important;
-    border-radius: 999px !important;
-    padding: 5px 12px !important;
-    font-size: 13px !important;
+    border-radius: 8px !important;
+    padding: 4px 11px !important;
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
     box-shadow: none !important;
 }
 
 html.tt-warm-paper-enabled #qr--bar .qr--button:active {
     background: var(--wp-accent-soft) !important;
-    color: var(--wp-accent) !important;
+    color: var(--wp-accent-hover) !important;
     border-color: var(--wp-accent-border) !important;
 }
 
@@ -1264,7 +1455,9 @@ html.tt-warm-paper-enabled ::-webkit-scrollbar-thumb:hover {
 }
 
 html.tt-warm-paper-enabled[data-wp-palette="celadon"] .tt-wp-settings .tt-wp-seg-btn.is-active,
-html.tt-warm-paper-enabled[data-wp-palette="pine"] .tt-wp-settings .tt-wp-seg-btn.is-active {
+html.tt-warm-paper-enabled[data-wp-palette="sakura"] .tt-wp-settings .tt-wp-seg-btn.is-active,
+html.tt-warm-paper-enabled[data-wp-palette="pine"] .tt-wp-settings .tt-wp-seg-btn.is-active,
+html.tt-warm-paper-enabled[data-wp-palette="rosewood"] .tt-wp-settings .tt-wp-seg-btn.is-active {
     background: var(--wp-accent-soft);
     border-color: var(--wp-accent);
     color: var(--wp-accent-hover);
@@ -1287,9 +1480,11 @@ html.tt-warm-paper-enabled[data-wp-mode="night"] .tt-wp-settings .tt-wp-seg-btn.
 .tt-wp-settings .tt-wp-swatch-xuan { background: #F6F1E7; }
 .tt-wp-settings .tt-wp-swatch-celadon { background: #EEF2EC; }
 .tt-wp-settings .tt-wp-swatch-aged { background: #ECE1CD; }
+.tt-wp-settings .tt-wp-swatch-sakura { background: #F6E5EA; }
 .tt-wp-settings .tt-wp-swatch-charcoal { background: #1E1A16; }
 .tt-wp-settings .tt-wp-swatch-pine { background: #18231F; }
 .tt-wp-settings .tt-wp-swatch-oled { background: #080809; }
+.tt-wp-settings .tt-wp-swatch-rosewood { background: #2A1D22; }
 
 .tt-wp-settings .tt-wp-select {
     width: 100%;
@@ -1354,7 +1549,9 @@ html.tt-warm-paper-enabled[data-wp-mode="night"] .tt-wp-settings .tt-wp-seg-btn.
 }
 
 html.tt-warm-paper-enabled[data-wp-palette="celadon"] .tt-wp-settings .tt-wp-switch input:checked + .tt-wp-slider,
-html.tt-warm-paper-enabled[data-wp-palette="pine"] .tt-wp-settings .tt-wp-switch input:checked + .tt-wp-slider {
+html.tt-warm-paper-enabled[data-wp-palette="sakura"] .tt-wp-settings .tt-wp-switch input:checked + .tt-wp-slider,
+html.tt-warm-paper-enabled[data-wp-palette="pine"] .tt-wp-settings .tt-wp-switch input:checked + .tt-wp-slider,
+html.tt-warm-paper-enabled[data-wp-palette="rosewood"] .tt-wp-settings .tt-wp-switch input:checked + .tt-wp-slider {
     background-color: var(--wp-accent);
 }
 

@@ -9,25 +9,29 @@
 const EXTENSION_KEY = 'tt_warm_paper_theme';
 const LOCAL_STORAGE_KEY = 'tt_warm_paper_theme_settings_v1';
 
-const DAY_PALETTES = ['xuan', 'celadon', 'aged'];
-const NIGHT_PALETTES = ['charcoal', 'pine', 'oled'];
+const DAY_PALETTES = ['xuan', 'celadon', 'aged', 'sakura'];
+const NIGHT_PALETTES = ['charcoal', 'pine', 'oled', 'rosewood'];
 
 const PALETTE_LABELS = Object.freeze({
     xuan: '宣纸暖白',
     celadon: '青瓷月白',
     aged: '旧书羊皮',
+    sakura: '樱纸绯墨',
     charcoal: '墨夜松烟',
     pine: '青灯夜读',
     oled: 'OLED 墨影',
+    rosewood: '绯夜樱影',
 });
 
 const PALETTE_THEME_COLORS = Object.freeze({
     xuan: '#F6F1E7',
     celadon: '#EEF2EC',
     aged: '#ECE1CD',
+    sakura: '#F8F2F4',
     charcoal: '#181512',
     pine: '#131917',
     oled: '#080809',
+    rosewood: '#191416',
 });
 
 const DEFAULT_SETTINGS = Object.freeze({
@@ -90,7 +94,7 @@ function normalizeSettings(raw) {
     const validModes = ['day', 'night'];
     const validAutoModes = ['off', 'system', 'schedule'];
     const validBgModes = ['paper', 'veil', 'glass'];
-    const validLayouts = ['book', 'card'];
+    const validLayouts = ['book', 'novel', 'card'];
     const validFonts = ['serif', 'sans'];
 
     // 兼容 v1.0.x 旧配置字段 palette
@@ -436,18 +440,20 @@ async function fetchSettingsHtml() {
                 </div>
                 <div class="tt-wp-block">
                     <div class="tt-wp-title">日间纸色</div>
-                    <div class="tt-wp-segmented" id="tt_wp_day_palette_group">
+                    <div class="tt-wp-segmented tt-wp-seg-2" id="tt_wp_day_palette_group">
                         <button type="button" class="tt-wp-seg-btn" data-value="xuan"><span class="tt-wp-swatch tt-wp-swatch-xuan"></span>宣纸暖白</button>
                         <button type="button" class="tt-wp-seg-btn" data-value="celadon"><span class="tt-wp-swatch tt-wp-swatch-celadon"></span>青瓷月白</button>
                         <button type="button" class="tt-wp-seg-btn" data-value="aged"><span class="tt-wp-swatch tt-wp-swatch-aged"></span>旧书羊皮</button>
+                        <button type="button" class="tt-wp-seg-btn" data-value="sakura"><span class="tt-wp-swatch tt-wp-swatch-sakura"></span>樱纸绯墨</button>
                     </div>
                 </div>
                 <div class="tt-wp-block">
                     <div class="tt-wp-title">夜间色板</div>
-                    <div class="tt-wp-segmented" id="tt_wp_night_palette_group">
+                    <div class="tt-wp-segmented tt-wp-seg-2" id="tt_wp_night_palette_group">
                         <button type="button" class="tt-wp-seg-btn" data-value="charcoal"><span class="tt-wp-swatch tt-wp-swatch-charcoal"></span>墨夜松烟</button>
                         <button type="button" class="tt-wp-seg-btn" data-value="pine"><span class="tt-wp-swatch tt-wp-swatch-pine"></span>青灯夜读</button>
                         <button type="button" class="tt-wp-seg-btn" data-value="oled"><span class="tt-wp-swatch tt-wp-swatch-oled"></span>OLED 墨影</button>
+                        <button type="button" class="tt-wp-seg-btn" data-value="rosewood"><span class="tt-wp-swatch tt-wp-swatch-rosewood"></span>绯夜樱影</button>
                     </div>
                 </div>
                 <div class="tt-wp-row tt-wp-row-switch">
@@ -468,6 +474,7 @@ async function fetchSettingsHtml() {
                         <label class="tt-wp-title" for="tt_wp_layout">阅读布局</label>
                         <select id="tt_wp_layout" class="text_pole tt-wp-select">
                             <option value="book">轻小说宽幅（头像置顶）</option>
+                            <option value="novel">无框长卷（纯书页流）</option>
                             <option value="card">经典卡片（侧边头像）</option>
                         </select>
                     </div>
@@ -749,7 +756,7 @@ function bootstrap() {
             },
         };
 
-        console.log('[WarmPaper] 暖纸墨韵 · 日夜轻小说阅读美化 v1.1.0 已加载。');
+        console.log('[WarmPaper] 暖纸墨韵 · 日夜轻小说阅读美化 v1.2.0 已加载。');
     } catch (err) {
         console.error('[WarmPaper] 初始化失败:', err);
     }
