@@ -49,21 +49,36 @@ html.tt-warm-paper-enabled {
     --wp-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     --wp-active-font: var(--wp-font-serif);
 
-    /* 映射到 SillyTavern / TauriTavern 上游 SmartTheme 变量（含 Agent 面板继承） */
+    /* 映射到 SillyTavern / TauriTavern 上游 SmartTheme 变量（加 !important 以覆盖 <html> 行内暗色主题值） */
+    --SmartThemeBodyColor: var(--wp-ink) !important;
+    --SmartThemeEmColor: var(--wp-em) !important;
+    --SmartThemeQuoteColor: var(--wp-quote) !important;
+    --SmartThemeUnderlineColor: var(--wp-underline) !important;
+    --SmartThemeBlurTintColor: rgba(var(--wp-surface-rgb), 0.95) !important;
+    --SmartThemeChatTintColor: rgba(var(--wp-bg-rgb), 0.86) !important;
+    --SmartThemeUserMesBlurTintColor: rgba(var(--wp-user-surface-rgb), 0.94) !important;
+    --SmartThemeBotMesBlurTintColor: rgba(var(--wp-surface-rgb), 0.95) !important;
+    --SmartThemeBorderColor: var(--wp-border) !important;
+    --SmartThemeShadowColor: rgba(64, 46, 28, 0.1) !important;
+    --SmartThemeFastUIBgColor: var(--wp-surface) !important;
+    --SmartThemeBlurStrength: 10px !important;
+
+    color-scheme: light;
+}
+
+/* 在 body 上二次声明，确保所有继承自 <html> 行内变量的原生/Vue 组件统一拿到暖纸浅色 */
+html.tt-warm-paper-enabled body {
     --SmartThemeBodyColor: var(--wp-ink);
     --SmartThemeEmColor: var(--wp-em);
     --SmartThemeQuoteColor: var(--wp-quote);
     --SmartThemeUnderlineColor: var(--wp-underline);
-    --SmartThemeBlurTintColor: rgba(var(--wp-surface-rgb), 0.94);
-    --SmartThemeChatTintColor: rgba(var(--wp-bg-rgb), 0.84);
-    --SmartThemeUserMesBlurTintColor: rgba(var(--wp-user-surface-rgb), 0.92);
-    --SmartThemeBotMesBlurTintColor: rgba(var(--wp-surface-rgb), 0.94);
+    --SmartThemeBlurTintColor: rgba(var(--wp-surface-rgb), 0.95);
+    --SmartThemeChatTintColor: rgba(var(--wp-bg-rgb), 0.86);
+    --SmartThemeUserMesBlurTintColor: rgba(var(--wp-user-surface-rgb), 0.94);
+    --SmartThemeBotMesBlurTintColor: rgba(var(--wp-surface-rgb), 0.95);
     --SmartThemeBorderColor: var(--wp-border);
     --SmartThemeShadowColor: rgba(64, 46, 28, 0.1);
     --SmartThemeFastUIBgColor: var(--wp-surface);
-    --SmartThemeBlurStrength: 10px;
-
-    color-scheme: light;
 }
 
 /* 色板二：青瓷月白 (celadon) */
@@ -213,27 +228,29 @@ html.tt-warm-paper-enabled[data-wp-grain="on"] body::after {
 }
 
 /* --------------------------------------------------------------------------
-   3. 顶部工具栏与抽屉（移动端精简优化 + 高对比度暗墨图标）
+   3. 顶部工具栏、抽屉与「最近的聊天」欢迎面板（完整浅色纸感适配）
    -------------------------------------------------------------------------- */
 html.tt-warm-paper-enabled #top-bar,
 html.tt-warm-paper-enabled #top-settings-holder {
-    background: rgba(var(--wp-surface-rgb), 0.9) !important;
+    background: rgba(var(--wp-surface-rgb), 0.95) !important;
+    background-color: rgba(var(--wp-surface-rgb), 0.95) !important;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--wp-border) !important;
-    box-shadow: 0 1px 6px rgba(64, 46, 28, 0.05);
+    box-shadow: 0 1px 6px rgba(64, 46, 28, 0.06);
 }
 
 html.tt-warm-paper-enabled #top-settings-holder .drawer-icon,
 html.tt-warm-paper-enabled #top-bar .drawer-icon {
     color: var(--wp-ink-muted) !important;
-    opacity: 0.88;
+    opacity: 0.9;
     border-radius: 10px;
     transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
 
 html.tt-warm-paper-enabled #top-settings-holder .drawer-icon:hover,
-html.tt-warm-paper-enabled #top-settings-holder .drawer-icon.openIcon {
+html.tt-warm-paper-enabled #top-settings-holder .drawer-icon.openIcon,
+html.tt-warm-paper-enabled #top-bar .drawer-icon.openIcon {
     color: var(--wp-accent) !important;
     background-color: var(--wp-accent-soft) !important;
     opacity: 1;
@@ -250,6 +267,61 @@ html.tt-warm-paper-enabled[data-wp-compact-top="on"] #top-settings-holder {
 html.tt-warm-paper-enabled[data-wp-compact-top="on"] #top-settings-holder .drawer-icon {
     font-size: 1.05em;
     padding: 4px 6px;
+}
+
+/* 欢迎页 / 最近的聊天卡片（修复 TT 2.5.1 黑底黑字问题） */
+html.tt-warm-paper-enabled .welcomePanel,
+html.tt-warm-paper-enabled #welcomePanel,
+html.tt-warm-paper-enabled .welcome-panel,
+html.tt-warm-paper-enabled #welcome-container,
+html.tt-warm-paper-enabled .welcome-screen {
+    background: rgba(var(--wp-surface-rgb), 0.96) !important;
+    background-color: rgba(var(--wp-surface-rgb), 0.96) !important;
+    color: var(--wp-ink) !important;
+    border: 1px solid var(--wp-border-strong) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--wp-shadow) !important;
+}
+
+html.tt-warm-paper-enabled .welcomePanel .recentChatsContainer,
+html.tt-warm-paper-enabled .welcomePanel .recentChats,
+html.tt-warm-paper-enabled #recentChats,
+html.tt-warm-paper-enabled .welcome-recent-container,
+html.tt-warm-paper-enabled #recent_chats {
+    background: transparent !important;
+    color: var(--wp-ink) !important;
+}
+
+html.tt-warm-paper-enabled .welcomePanel .recentChat,
+html.tt-warm-paper-enabled .recentChat,
+html.tt-warm-paper-enabled .recent-chat,
+html.tt-warm-paper-enabled .welcome-recent-item,
+html.tt-warm-paper-enabled .recent-chat-card {
+    background: rgba(var(--wp-bg-rgb), 0.72) !important;
+    background-color: rgba(var(--wp-bg-rgb), 0.72) !important;
+    color: var(--wp-ink) !important;
+    border: 1px solid var(--wp-border) !important;
+    border-radius: 12px !important;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+html.tt-warm-paper-enabled .welcomePanel .recentChat:hover,
+html.tt-warm-paper-enabled .recentChat:hover,
+html.tt-warm-paper-enabled .welcome-recent-item:hover {
+    background: rgba(var(--wp-user-surface-rgb), 0.85) !important;
+    border-color: var(--wp-accent-border) !important;
+}
+
+html.tt-warm-paper-enabled .welcomePanel .recentChat *,
+html.tt-warm-paper-enabled .recentChat * {
+    color: inherit;
+}
+
+html.tt-warm-paper-enabled .welcomePanel .chatDate,
+html.tt-warm-paper-enabled .welcomePanel .mesCount,
+html.tt-warm-paper-enabled .welcomePanel .fileSize,
+html.tt-warm-paper-enabled .welcomePanel small {
+    color: var(--wp-ink-muted) !important;
 }
 
 /* 抽屉面板本体 */
@@ -306,73 +378,104 @@ html.tt-warm-paper-enabled .mes[is_system="true"] {
 }
 
 /* ========== 布局 A：轻小说宽幅模式（头像置顶，移动端释放 20%+ 横向阅读面积） ========== */
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes {
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 6px;
 }
 
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes .mesAvatarWrapper {
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .mesAvatarWrapper {
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 8px !important;
     width: 100% !important;
+    max-width: 100% !important;
     padding: 0 0 6px 0 !important;
     margin: 0 !important;
     border-bottom: 1px solid var(--wp-border);
 }
 
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes .avatar {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
+/* 防止任何子项在横排里被 flex-grow 拉宽 */
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .mesAvatarWrapper > * {
+    flex: 0 0 auto !important;
+}
+
+/* 锁死头像 1:1 尺寸与 flex: 0 0，彻底杜绝横向拉伸变扁 */
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .mesAvatarWrapper .avatar {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     border-radius: 50% !important;
-    overflow: hidden;
+    overflow: hidden !important;
     border: 1.5px solid var(--wp-border-strong) !important;
     box-shadow: 0 1px 4px rgba(64, 46, 28, 0.1);
 }
 
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes .avatar img {
-    width: 100% !important;
-    height: 100% !important;
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .mesAvatarWrapper .avatar img {
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
     object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
     border-radius: 50% !important;
 }
 
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes .mesIDDisplay,
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes .mes_timer,
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes .tokenCounterDisplay {
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .mesIDDisplay,
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .mes_timer,
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .tokenCounterDisplay {
+    flex: 0 0 auto !important;
     font-size: 11px !important;
     color: var(--wp-ink-subtle) !important;
-    background: rgba(var(--wp-bg-rgb), 0.75);
-    padding: 1px 6px;
+    background: rgba(var(--wp-bg-rgb), 0.78);
+    padding: 1px 7px;
     border-radius: 999px;
     line-height: 1.5;
     margin: 0 !important;
+    white-space: nowrap;
 }
 
-html.tt-warm-paper-enabled[data-wp-layout="book"] .mes .mes_block {
+html.tt-warm-paper-enabled[data-wp-layout="book"] #chat .mes .mes_block {
     width: 100% !important;
     padding-left: 0 !important;
     margin-left: 0 !important;
 }
 
 /* ========== 布局 B：经典卡片模式（侧边圆角头像） ========== */
-html.tt-warm-paper-enabled[data-wp-layout="card"] .mes .avatar {
+html.tt-warm-paper-enabled[data-wp-layout="card"] #chat .mes .mesAvatarWrapper .avatar {
+    flex: 0 0 42px !important;
     width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
     height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    aspect-ratio: 1 / 1 !important;
     border-radius: 10px !important;
-    overflow: hidden;
+    overflow: hidden !important;
     border: 1.5px solid var(--wp-border-strong) !important;
 }
 
-html.tt-warm-paper-enabled[data-wp-layout="card"] .mes .avatar img {
-    width: 100% !important;
-    height: 100% !important;
+html.tt-warm-paper-enabled[data-wp-layout="card"] #chat .mes .mesAvatarWrapper .avatar img {
+    width: 42px !important;
+    height: 42px !important;
     object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
 }
 
 html.tt-warm-paper-enabled[data-wp-layout="card"] .mes .mesIDDisplay,
@@ -633,6 +736,8 @@ html.tt-warm-paper-enabled #nonQRFormItems {
 }
 
 html.tt-warm-paper-enabled #send_textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
     background-color: transparent !important;
     color: var(--wp-ink) !important;
     font-family: var(--wp-font-sans) !important;
@@ -648,18 +753,13 @@ html.tt-warm-paper-enabled #send_textarea::placeholder {
     color: var(--wp-ink-subtle) !important;
 }
 
-/* 发送 / 停止 / 菜单 / 扩展按钮：舒适的 36-40px 触控尺寸 */
+/* 发送 / 停止 / 菜单 / 扩展按钮：严禁覆盖 display，完整尊重酒馆原生的显隐逻辑（.displayNone / inline style） */
 html.tt-warm-paper-enabled #leftSendForm .interactable,
 html.tt-warm-paper-enabled #rightSendForm .interactable,
 html.tt-warm-paper-enabled #options_button,
 html.tt-warm-paper-enabled #extensionsMenuButton,
 html.tt-warm-paper-enabled #send_but,
 html.tt-warm-paper-enabled #mes_stop {
-    min-width: 36px;
-    min-height: 36px;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
     border-radius: 11px !important;
     color: var(--wp-ink-muted) !important;
     transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
@@ -674,6 +774,7 @@ html.tt-warm-paper-enabled #extensionsMenuButton:active {
 html.tt-warm-paper-enabled #send_but {
     background-color: var(--wp-accent) !important;
     color: #FFFDF8 !important;
+    padding: 6px 10px;
 }
 
 html.tt-warm-paper-enabled #send_but:hover,
