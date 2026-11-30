@@ -755,11 +755,9 @@ html.tt-warm-paper-enabled #send_textarea::placeholder {
 
 /* 发送 / 停止 / 菜单 / 扩展按钮：严禁覆盖 display，完整尊重酒馆原生的显隐逻辑（.displayNone / inline style） */
 html.tt-warm-paper-enabled #leftSendForm .interactable,
-html.tt-warm-paper-enabled #rightSendForm .interactable,
+html.tt-warm-paper-enabled #rightSendForm .interactable:not(#send_but):not(#mes_stop),
 html.tt-warm-paper-enabled #options_button,
-html.tt-warm-paper-enabled #extensionsMenuButton,
-html.tt-warm-paper-enabled #send_but,
-html.tt-warm-paper-enabled #mes_stop {
+html.tt-warm-paper-enabled #extensionsMenuButton {
     border-radius: 11px !important;
     color: var(--wp-ink-muted) !important;
     transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
@@ -771,21 +769,46 @@ html.tt-warm-paper-enabled #extensionsMenuButton:active {
     color: var(--wp-accent) !important;
 }
 
+/* 发送按钮：浅暖纸底 + 柔和描边 + 高对比深色小飞机，清晰耐看 */
+html.tt-warm-paper-enabled #rightSendForm #send_but,
 html.tt-warm-paper-enabled #send_but {
-    background-color: var(--wp-accent) !important;
-    color: #FFFDF8 !important;
+    background-color: var(--wp-accent-soft) !important;
+    border: 1px solid var(--wp-accent-border) !important;
+    border-radius: 11px !important;
+    color: var(--wp-accent-hover) !important;
+    opacity: 1 !important;
     padding: 6px 10px;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
 }
 
+html.tt-warm-paper-enabled #rightSendForm #send_but::before,
+html.tt-warm-paper-enabled #rightSendForm #send_but i,
+html.tt-warm-paper-enabled #rightSendForm #send_but svg,
+html.tt-warm-paper-enabled #send_but::before,
+html.tt-warm-paper-enabled #send_but i,
+html.tt-warm-paper-enabled #send_but svg {
+    color: var(--wp-accent-hover) !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+}
+
+html.tt-warm-paper-enabled #rightSendForm #send_but:hover,
+html.tt-warm-paper-enabled #rightSendForm #send_but:active,
 html.tt-warm-paper-enabled #send_but:hover,
 html.tt-warm-paper-enabled #send_but:active {
-    background-color: var(--wp-accent-hover) !important;
+    background-color: rgba(var(--wp-user-surface-rgb), 0.98) !important;
+    border-color: var(--wp-accent) !important;
+    color: var(--wp-ink-strong) !important;
     transform: scale(0.96);
 }
 
+html.tt-warm-paper-enabled #rightSendForm #mes_stop,
 html.tt-warm-paper-enabled #mes_stop {
+    border-radius: 11px !important;
     background-color: rgba(185, 62, 50, 0.14) !important;
+    border: 1px solid rgba(185, 62, 50, 0.34) !important;
     color: #A63429 !important;
+    opacity: 1 !important;
 }
 
 /* Quick Reply 快捷按钮条 */
