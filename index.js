@@ -51,7 +51,8 @@ const DEFAULT_SETTINGS = Object.freeze({
     lineHeight: 1.85,         // 1.5 ~ 2.2
     paraGap: 0.85,            // em (0.4 ~ 1.4)
     indent: false,            // 首行缩进 2em
-    grain: true,              // 纸张微颗粒纹理
+    paperTexture: 'rice',     // 'off' | 'rice' | 'natural' | 'handmade'
+    grainOpacity: 0.75,       // 0.2 ~ 1.0
     compactTop: true,         // 移动端精简顶栏
     highlightQuotes: true,    // 引号台词柔和着色
 });
@@ -96,11 +97,14 @@ function normalizeSettings(raw) {
     const validBgModes = ['paper', 'veil', 'glass'];
     const validLayouts = ['book', 'novel', 'card'];
     const validFonts = ['serif', 'sans'];
+    const validTextures = ['off', 'rice', 'natural', 'handmade'];
 
-    // 兼容 v1.0.x 旧配置字段 palette
+    // 兼容 v1.0.x 旧配置字段 palette 与 v1.2.x 布尔字段 grain
     const legacyDayPalette = DAY_PALETTES.includes(src.palette) ? src.palette : DEFAULT_SETTINGS.dayPalette;
     const dayPalette = DAY_PALETTES.includes(src.dayPalette) ? src.dayPalette : legacyDayPalette;
     const nightPalette = NIGHT_PALETTES.includes(src.nightPalette) ? src.nightPalette : DEFAULT_SETTINGS.nightPalette;
+    const legacyTexture = typeof src.grain === 'boolean' ? (src.grain ? 'rice' : 'off') : DEFAULT_SETTINGS.paperTexture;
+    const paperTexture = validTextures.includes(src.paperTexture) ? src.paperTexture : legacyTexture;
 
     return {
         enabled: typeof src.enabled === 'boolean' ? src.enabled : DEFAULT_SETTINGS.enabled,
@@ -119,7 +123,8 @@ function normalizeSettings(raw) {
         lineHeight: clampNumber(src.lineHeight, 1.5, 2.2, DEFAULT_SETTINGS.lineHeight),
         paraGap: clampNumber(src.paraGap, 0.4, 1.4, DEFAULT_SETTINGS.paraGap),
         indent: typeof src.indent === 'boolean' ? src.indent : DEFAULT_SETTINGS.indent,
-        grain: typeof src.grain === 'boolean' ? src.grain : DEFAULT_SETTINGS.grain,
+        paperTexture,
+        grainOpacity: clampNumber(src.grainOpacity, 0.2, 1.0, DEFAULT_SETTINGS.grainOpacity),
         compactTop: typeof src.compactTop === 'boolean' ? src.compactTop : DEFAULT_SETTINGS.compactTop,
         highlightQuotes: typeof src.highlightQuotes === 'boolean' ? src.highlightQuotes : DEFAULT_SETTINGS.highlightQuotes,
     };
@@ -258,13 +263,14 @@ export function applyTheme(settings = currentSettings) {
     root.dataset.wpLayout = settings.layout;
     root.dataset.wpFont = settings.font;
     root.dataset.wpIndent = settings.indent ? 'on' : 'off';
-    root.dataset.wpGrain = settings.grain ? 'on' : 'off';
+    root.dataset.wpGrain = settings.paperTexture;
     root.dataset.wpCompactTop = settings.compactTop ? 'on' : 'off';
     root.dataset.wpQuoteTint = settings.highlightQuotes ? 'on' : 'off';
 
     root.style.setProperty('--wp-font-size', `${settings.fontSize}px`);
     root.style.setProperty('--wp-line-height', String(settings.lineHeight));
     root.style.setProperty('--wp-para-gap', `${settings.paraGap}em`);
+    root.style.setProperty('--wp-grain-opacity', String(settings.grainOpacity));
 
     updateThemeColorMeta(settings.enabled, activePalette);
     syncFloatingToggleUI(effectiveMode);
@@ -498,14 +504,23 @@ async function fetchSettingsHtml() {
                     <div class="tt-wp-range-header"><span class="tt-wp-title">段落间距</span><span class="tt-wp-badge" id="tt_wp_para_gap_val">0.85em</span></div>
                     <input type="range" id="tt_wp_para_gap" min="0.4" max="1.4" step="0.05" value="0.85" />
                 </div>
+                <div class="tt-wp-block">
+                    <div class="tt-wp-title">纸张实拍纹理</div>
+                    <div class="tt-wp-segmented tt-wp-seg-2" id="tt_wp_texture_group">
+                        <button type="button" class="tt-wp-seg-btn" data-value="rice">手造宣纸</button>
+                        <button type="button" class="tt-wp-seg-btn" data-value="natural">天然纸斑</button>
+                        <button type="button" class="tt-wp-seg-btn" data-value="handmade">压纹书页</button>
+                        <button type="button" class="tt-wp-seg-btn" data-value="off">关闭无纹</button>
+                    </div>
+                </div>
+                <div class="tt-wp-block" id="tt_wp_grain_opacity_box">
+                    <div class="tt-wp-range-header"><span class="tt-wp-title">纸纹浓淡</span><span class="tt-wp-badge" id="tt_wp_grain_opacity_val">75%</span></div>
+                    <input type="range" id="tt_wp_grain_opacity" min="0.2" max="1" step="0.05" value="0.75" />
+                </div>
                 <div class="tt-wp-divider"></div>
                 <div class="tt-wp-row tt-wp-row-switch">
                     <div class="tt-wp-label-group"><span class="tt-wp-title">轻小说段落首行缩进</span><span class="tt-wp-desc">正文段落自动空两格</span></div>
                     <label class="tt-wp-switch"><input type="checkbox" id="tt_wp_indent" /><span class="tt-wp-slider"></span></label>
-                </div>
-                <div class="tt-wp-row tt-wp-row-switch">
-                    <div class="tt-wp-label-group"><span class="tt-wp-title">细腻纸张纤维纹理</span><span class="tt-wp-desc">纯本地 SVG 噪点叠加</span></div>
-                    <label class="tt-wp-switch"><input type="checkbox" id="tt_wp_grain" /><span class="tt-wp-slider"></span></label>
                 </div>
                 <div class="tt-wp-row tt-wp-row-switch">
                     <div class="tt-wp-label-group"><span class="tt-wp-title">移动端精简顶栏</span><span class="tt-wp-desc">收紧顶栏高度，增大阅读面积</span></div>
@@ -555,7 +570,6 @@ function syncControls(container) {
     setChecked('tt_wp_enabled', currentSettings.enabled);
     setChecked('tt_wp_show_float', currentSettings.showFloatToggle);
     setChecked('tt_wp_indent', currentSettings.indent);
-    setChecked('tt_wp_grain', currentSettings.grain);
     setChecked('tt_wp_compact_top', currentSettings.compactTop);
     setChecked('tt_wp_highlight_quotes', currentSettings.highlightQuotes);
 
@@ -564,6 +578,7 @@ function syncControls(container) {
     setSegmented('tt_wp_day_palette_group', currentSettings.dayPalette);
     setSegmented('tt_wp_night_palette_group', currentSettings.nightPalette);
     setSegmented('tt_wp_bg_mode_group', currentSettings.bgMode);
+    setSegmented('tt_wp_texture_group', currentSettings.paperTexture);
 
     setValue('tt_wp_night_start', currentSettings.nightStartHour);
     setValue('tt_wp_night_end', currentSettings.nightEndHour);
@@ -572,10 +587,17 @@ function syncControls(container) {
     setValue('tt_wp_font_size', currentSettings.fontSize);
     setValue('tt_wp_line_height', currentSettings.lineHeight);
     setValue('tt_wp_para_gap', currentSettings.paraGap);
+    setValue('tt_wp_grain_opacity', currentSettings.grainOpacity);
 
     setText('tt_wp_font_size_val', `${currentSettings.fontSize}px`);
     setText('tt_wp_line_height_val', currentSettings.lineHeight.toFixed(2));
     setText('tt_wp_para_gap_val', `${currentSettings.paraGap.toFixed(2)}em`);
+    setText('tt_wp_grain_opacity_val', `${Math.round(currentSettings.grainOpacity * 100)}%`);
+
+    const grainBox = container.querySelector('#tt_wp_grain_opacity_box');
+    if (grainBox) {
+        grainBox.style.display = currentSettings.paperTexture === 'off' ? 'none' : 'flex';
+    }
 
     const autoHint = currentSettings.autoMode === 'system'
         ? (sessionModeOverride ? ' · 临时切换' : ' · 跟随系统')
@@ -644,7 +666,6 @@ function bindControls(container) {
     bindCheckbox('tt_wp_enabled', 'enabled');
     bindCheckbox('tt_wp_show_float', 'showFloatToggle');
     bindCheckbox('tt_wp_indent', 'indent');
-    bindCheckbox('tt_wp_grain', 'grain');
     bindCheckbox('tt_wp_compact_top', 'compactTop');
     bindCheckbox('tt_wp_highlight_quotes', 'highlightQuotes');
 
@@ -656,6 +677,7 @@ function bindControls(container) {
     bindRange('tt_wp_font_size', 'fontSize');
     bindRange('tt_wp_line_height', 'lineHeight');
     bindRange('tt_wp_para_gap', 'paraGap');
+    bindRange('tt_wp_grain_opacity', 'grainOpacity');
 
     // 点击日间/夜间切换按钮：若正在自动模式，做即时临时覆盖；否则持久化手动模式
     bindSegmented('tt_wp_mode_group', 'mode', (val) => {
@@ -681,6 +703,7 @@ function bindControls(container) {
     });
 
     bindSegmented('tt_wp_bg_mode_group', 'bgMode');
+    bindSegmented('tt_wp_texture_group', 'paperTexture');
 
     const resetBtn = container.querySelector('#tt_wp_reset_btn');
     if (resetBtn) {
@@ -756,7 +779,7 @@ function bootstrap() {
             },
         };
 
-        console.log('[WarmPaper] 暖纸墨韵 · 日夜轻小说阅读美化 v1.2.0 已加载。');
+        console.log('[WarmPaper] 暖纸墨韵 · 日夜轻小说阅读美化 v1.3.0 已加载。');
     } catch (err) {
         console.error('[WarmPaper] 初始化失败:', err);
     }

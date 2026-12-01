@@ -41,4 +41,7 @@ https://github.com/baiming12/tt-warm-paper-theme
 如需让 TT 酒馆「用户设置 -> UI 主题」中的原生取色器数值也与本主题保持一致，可顺手导入附带的 `warm-paper-theme.json`。
 
 ## 本地实时预览
-直接用浏览器打开 `preview.html`（或通过任意静态本地服务访问），即可在手机框中实时试调全部纸色、字体、缩进和背景模式。
+直接用浏览器打开 `preview.html`（或通过任意静态本地服务访问），即可在手机框中实时试调全部纸色、字体、实拍纸纹、缩进和背景模式。
+
+## 纸张纹理素材致谢（License）
+`assets/` 目录内置的 3 张实拍无缝纸张纹理（`rice-paper-2.png`、`natural-paper.png`、`handmade-paper.png`）来源于 [Subtle Patterns](https://www.toptal.com/designers/subtlepatterns/) / [Transparent Textures](https://www.transparenttextures.com/)，遵循 **CC BY-SA 3.0** 协议使用。
